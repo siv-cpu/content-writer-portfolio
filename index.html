@@ -1,0 +1,3943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hishma M | Digital Marketing and Content Creator in Chennai</title>
+  <meta
+    name="description"
+    content="Hishma M is a Chennai-based digital marketer and content creator specialising in social media content, scriptwriting and SEO blog writing for brands."
+  />
+
+  <!-- Fonts: Archivo (variable weight + stretch) & Outfit (mini logo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62.5..125,100..900&family=Outfit:wght@100..900&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       1. TOKENS & RESET (Novu® Studio Aesthetic)
+       ========================================================================== */
+    :root {
+      --bg: #e9e6e1;
+      --bg-mid: #f1efec;
+      --bg-light: #f4f3f1;
+      --surface: #e1ddd6;
+      --ink: #0b0b0b;
+      --ink-body: #3e3a35;
+      --mute: #77736d;
+      --pill: rgba(255, 255, 255, 0.46);
+      --pill-hover: rgba(255, 255, 255, 0.82);
+      --line: rgba(11, 11, 11, 0.14);
+      --line-strong: rgba(11, 11, 11, 0.28);
+      --accent: #3898e8;
+      --accent-sky: #7cc4fa;
+      --accent-soft: rgba(56, 152, 232, 0.14);
+
+      /* Responsive studio scaling units */
+      --vw: 1440px;
+      --gutter: clamp(18px, 3.68vw, 53px);
+      --u: min(calc(var(--vw) / 1440), 1px);
+      --n: clamp(0.84px, min(calc(var(--vw) / 1440), calc(100svh / 780)), 1.05px);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-pill: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Archivo", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-stretch: 112%;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    html.lenis,
+    html.lenis body {
+      height: auto;
+    }
+
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+
+    .lenis.lenis-stopped {
+      overflow: hidden;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      min-height: 100svh;
+      position: relative;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    ul,
+    ol {
+      list-style: none;
+    }
+
+    img,
+    svg {
+      display: block;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       2. GLOBAL STUDIO LAYERS (Film Grain & Warm Vignette)
+       ========================================================================== */
+    .grain-layer {
+      position: fixed;
+      inset: -50%;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0.065;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+      animation: grain 1s steps(6) infinite;
+    }
+
+    @keyframes grain {
+      0% { transform: translate(0, 0); }
+      20% { transform: translate(-3%, 2%); }
+      40% { transform: translate(2%, -4%); }
+      60% { transform: translate(-4%, -1%); }
+      80% { transform: translate(3%, 3%); }
+      100% { transform: translate(0, 0); }
+    }
+
+    .vignette-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 59;
+      pointer-events: none;
+      box-shadow: inset 0 0 calc(200 * var(--n)) rgba(60, 52, 44, 0.2);
+    }
+
+    /* ==========================================================================
+       3. FIXED TOP NAVIGATION & OVERLAY MENU
+       ========================================================================== */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: max(64px, calc(66 * var(--n)));
+      z-index: 45;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: env(safe-area-inset-top, 0px) var(--gutter) 0;
+      transition: background 0.4s ease;
+    }
+
+    .top-nav > * {
+      pointer-events: auto;
+    }
+
+    .nav-left,
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: max(10px, calc(12 * var(--n)));
+      position: relative;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: max(12px, calc(16 * var(--n)));
+      height: max(42px, calc(48 * var(--n)));
+      padding: 0 max(7px, calc(9 * var(--n))) 0 max(18px, calc(22 * var(--n)));
+      border-radius: 999px;
+      background: var(--pill);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      transition: background 0.45s var(--ease-pill), transform 0.35s var(--ease-pill), opacity 0.4s ease;
+      white-space: nowrap;
+    }
+
+    .pill-label {
+      font-family: "Archivo", sans-serif;
+      font-weight: 700;
+      font-stretch: 108%;
+      font-size: max(11px, calc(12.5 * var(--n)));
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+
+    .pill-circle {
+      width: max(28px, calc(32 * var(--n)));
+      height: max(28px, calc(32 * var(--n)));
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background 0.45s var(--ease-pill), transform 0.45s var(--ease-pill);
+    }
+
+    .pill-btn:hover {
+      background: var(--pill-hover);
+    }
+
+    .pill-btn:hover .pill-circle {
+      background: var(--accent);
+      transform: rotate(90deg) scale(1.08);
+    }
+
+    .pill-btn--dark {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .pill-btn--dark .pill-circle {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .pill-btn--dark:hover {
+      background: #1d1b19;
+    }
+
+    .pill-btn--dark:hover .pill-circle {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .nav-center-label {
+      font-weight: 700;
+      font-stretch: 108%;
+      font-size: max(11.5px, calc(13.5 * var(--n)));
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      white-space: nowrap;
+    }
+
+    .mini-logo {
+      position: absolute;
+      left: 0;
+      font-family: "Outfit", sans-serif;
+      font-weight: 600;
+      font-size: max(22px, calc(28 * var(--n)));
+      letter-spacing: -0.025em;
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .mini-logo sup {
+      font-size: 0.45em;
+      color: var(--accent);
+      font-weight: 700;
+      vertical-align: super;
+    }
+
+    .menu-btn {
+      width: max(42px, calc(48 * var(--n)));
+      height: max(42px, calc(48 * var(--n)));
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.07);
+      display: grid;
+      place-items: center;
+      position: relative;
+      transition: transform 0.35s var(--ease-pill);
+    }
+
+    .menu-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .menu-btn span {
+      position: absolute;
+      width: max(14px, calc(16 * var(--n)));
+      height: 2px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: transform 0.35s var(--ease-out), opacity 0.25s ease;
+    }
+
+    .menu-btn span:nth-child(1) { transform: translateY(-5px); }
+    .menu-btn span:nth-child(2) { transform: translateY(0); }
+    .menu-btn span:nth-child(3) { transform: translateY(5px); }
+
+    body.menu-open .menu-btn span:nth-child(1) { transform: translateY(0) rotate(45deg); }
+    body.menu-open .menu-btn span:nth-child(2) { opacity: 0; }
+    body.menu-open .menu-btn span:nth-child(3) { transform: translateY(0) rotate(-45deg); }
+
+    /* Scrolled state transitions */
+    body.scrolled .nav-hide-on-scroll {
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+    }
+
+    body.scrolled .mini-logo {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Menu Overlay */
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 42;
+      background: rgba(233, 230, 225, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: max(84px, 10vh) var(--gutter);
+      overflow-y: auto;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s var(--ease-out);
+    }
+
+    body.menu-open .menu-overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: max(10px, calc(12 * var(--n)));
+      max-width: 1100px;
+    }
+
+    .menu-link {
+      font-family: "Archivo", sans-serif;
+      font-weight: 900;
+      font-stretch: 125%;
+      text-transform: uppercase;
+      font-size: clamp(32px, calc(66 * var(--n)), 86px);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      display: inline-flex;
+      align-items: baseline;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: color 0.25s ease, transform 0.6s var(--ease-out), opacity 0.6s var(--ease-out);
+    }
+
+    .menu-link .num {
+      font-size: 0.22em;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      margin-right: 0.7em;
+      color: var(--mute);
+    }
+
+    .menu-link:hover {
+      color: var(--accent);
+    }
+
+    .menu-link:hover .num {
+      color: var(--accent);
+    }
+
+    body.menu-open .menu-link {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    body.menu-open .menu-item:nth-child(1) .menu-link { transition-delay: 0.02s; }
+    body.menu-open .menu-item:nth-child(2) .menu-link { transition-delay: 0.07s; }
+    body.menu-open .menu-item:nth-child(3) .menu-link { transition-delay: 0.12s; }
+    body.menu-open .menu-item:nth-child(4) .menu-link { transition-delay: 0.17s; }
+    body.menu-open .menu-item:nth-child(5) .menu-link { transition-delay: 0.22s; }
+    body.menu-open .menu-item:nth-child(6) .menu-link { transition-delay: 0.27s; }
+
+    .menu-meta {
+      margin-top: max(28px, 4vh);
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mute);
+      font-weight: 600;
+    }
+
+    .menu-meta a:hover {
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       4. FIXED BOTTOM BAR (Novubar Keyboard Stop Switcher)
+       ========================================================================== */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: max(76px, calc(92 * var(--n)));
+      z-index: 40;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--gutter) max(14px, calc(18 * var(--n)), env(safe-area-inset-bottom, 0px));
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .bottom-bar > * {
+      pointer-events: auto;
+    }
+
+    body.at-end .bottom-bar {
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+    }
+
+    .bar-left {
+      display: flex;
+      align-items: center;
+      gap: max(10px, calc(14 * var(--n)));
+    }
+
+    .icon-circle-btn {
+      width: max(42px, calc(48 * var(--n)));
+      height: max(42px, calc(48 * var(--n)));
+      border-radius: 50%;
+      background: var(--pill);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      display: grid;
+      place-items: center;
+      transition: transform 0.35s var(--ease-pill), background 0.35s ease;
+    }
+
+    .icon-circle-btn:hover {
+      transform: rotate(-12deg) scale(1.06);
+      background: var(--pill-hover);
+    }
+
+    .switch-group {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .switch-hint {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(11, 11, 11, 0.55);
+      background: rgba(255, 255, 255, 0.45);
+      padding: 4px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .novubar-key {
+      height: max(32px, calc(34 * var(--n)));
+      padding: 0 max(22px, calc(30 * var(--n)));
+      background: var(--ink);
+      color: #fff;
+      border-radius: 7px;
+      font-size: max(11px, calc(12.5 * var(--n)));
+      font-weight: 700;
+      font-stretch: 108%;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 3px 0 #000, 0 8px 18px rgba(0, 0, 0, 0.18);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .novubar-key:hover {
+      background: #1c1a17;
+    }
+
+    .novubar-key.hit {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 #000, 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .bar-right {
+      display: flex;
+      align-items: center;
+      gap: max(18px, calc(26 * var(--n)));
+    }
+
+    .index-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: max(12px, calc(13.5 * var(--n)));
+      font-weight: 700;
+      font-stretch: 108%;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      padding-bottom: 3px;
+    }
+
+    .index-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.45s var(--ease-pill);
+    }
+
+    .index-link svg {
+      transition: transform 0.35s var(--ease-pill), color 0.35s ease;
+    }
+
+    .index-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .index-link:hover svg {
+      transform: translate(2px, -2px);
+      color: var(--accent);
+    }
+
+    .dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dots i {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--ink);
+      display: block;
+      animation: dot-blink 1.8s ease-in-out infinite;
+    }
+
+    .dots i:nth-child(2) { animation-delay: 0.12s; }
+    .dots i:nth-child(3) { animation-delay: 0.24s; }
+    .dots i:nth-child(4) { animation-delay: 0.36s; }
+    .dots i:nth-child(5) { animation-delay: 0.48s; }
+
+    @keyframes dot-blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    @media (max-width: 860px) {
+      .nav-center-label,
+      .nav-right .pill-btn,
+      .bar-left,
+      .bar-right,
+      .switch-hint {
+        display: none !important;
+      }
+
+      .top-nav {
+        height: 64px;
+        padding: 0 16px;
+      }
+
+      body.scrolled .top-nav {
+        background: linear-gradient(180deg, rgba(233, 230, 225, 0.94) 0%, rgba(233, 230, 225, 0) 100%);
+      }
+
+      .bottom-bar {
+        height: 68px;
+        justify-content: center;
+        padding-bottom: 16px;
+      }
+
+      .switch-group {
+        position: static;
+        transform: none;
+      }
+    }
+
+    /* ==========================================================================
+       5. STAGE (Scroll-Scrubbed Canvas Backdrop + Hero + Sticky Story)
+       ========================================================================== */
+    .stage {
+      position: relative;
+      width: 100%;
+    }
+
+    .scene {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      margin-bottom: -100svh;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+
+    body.scene-on .scene {
+      opacity: 1;
+    }
+
+    #studio-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Shared Section Chrome */
+    .container {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    .sec-kicker {
+      font-size: 11px;
+      letter-spacing: 0.35em;
+      color: var(--mute);
+      font-weight: 600;
+      font-stretch: 125%;
+      text-transform: uppercase;
+    }
+
+    .sec-title {
+      font-family: "Archivo", sans-serif;
+      font-weight: 900;
+      font-stretch: 125%;
+      text-transform: uppercase;
+      font-size: clamp(34px, 4.4vw, 60px);
+      line-height: 0.92;
+      letter-spacing: -0.025em;
+      margin-top: 18px;
+    }
+
+    .mask-line {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.05em;
+    }
+
+    .mask-inner {
+      display: block;
+    }
+
+    /* ==========================================================================
+       6. HERO SECTION
+       ========================================================================== */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100svh;
+      padding-top: clamp(82px, 11vh, 108px);
+      padding-bottom: clamp(84px, 11vh, 112px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-wordmark {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.1em;
+      font-family: "Archivo", sans-serif;
+      font-weight: 700;
+      font-stretch: 112%;
+      font-size: clamp(34px, 9.6vw, 148px);
+      line-height: 0.9;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+      will-change: transform;
+    }
+
+    .word-part {
+      display: inline-flex;
+      align-items: baseline;
+    }
+
+    .word-part .ch {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    .word-mark-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 0.42em;
+      height: 0.42em;
+      border-radius: 50%;
+      border: 0.05em solid var(--ink);
+      font-size: 0.44em;
+      font-weight: 800;
+      align-self: center;
+      color: var(--accent);
+      border-color: var(--accent);
+      margin: 0 0.06em;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: clamp(24px, 4vw, 64px);
+      align-items: end;
+      margin-top: clamp(24px, 4vh, 48px);
+    }
+
+    .hero-headline {
+      font-family: "Archivo", sans-serif;
+      font-weight: 850;
+      font-stretch: 116%;
+      font-size: clamp(26px, 3.2vw, 46px);
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      max-width: 18ch;
+      margin-bottom: 18px;
+    }
+
+    .hero-headline .accent-dot {
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: clamp(15px, 1.25vw, 18px);
+      line-height: 1.48;
+      color: var(--ink-body);
+      font-stretch: 106%;
+      font-weight: 450;
+      max-width: 56ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .hero-right-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 20px;
+    }
+
+    /* Editorial Studio Portrait / Tag Frame */
+    .studio-tag-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      font-stretch: 108%;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .arrow-loop {
+      width: 48px;
+      height: 10px;
+      overflow: visible;
+    }
+
+    .arrow-loop line {
+      stroke-dasharray: 46;
+      stroke-dashoffset: 46;
+      animation: arrow-draw 2.4s cubic-bezier(0.6, 0, 0.2, 1) 1.2s infinite;
+    }
+
+    @keyframes arrow-draw {
+      0% { stroke-dashoffset: 46; }
+      45%, 70% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -46; }
+    }
+
+    .hero-meta-card {
+      width: 100%;
+      max-width: 390px;
+      background: rgba(255, 255, 255, 0.52);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(11, 11, 11, 0.12);
+      border-radius: 14px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .avatar-slot {
+      width: 76px;
+      height: 92px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #d8d3ca 0%, #c6bfb4 100%);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .avatar-slot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-initials {
+      font-weight: 900;
+      font-stretch: 125%;
+      font-size: 22px;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+
+    .avatar-caption {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mute);
+      margin-top: 2px;
+    }
+
+    .meta-card-copy strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      font-stretch: 112%;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+
+    .meta-card-copy span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--mute);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .meta-card-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .meta-card-status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    /* Quick Facts Strip */
+    .facts-strip {
+      margin-top: clamp(28px, 4.5vh, 48px);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .fact-item {
+      padding: 18px 20px 18px 0;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .fact-item:not(:first-child) {
+      padding-left: 20px;
+    }
+
+    .fact-item:last-child {
+      border-right: 0;
+    }
+
+    .fact-num {
+      font-family: "Archivo", sans-serif;
+      font-weight: 900;
+      font-stretch: 125%;
+      font-size: clamp(22px, 2.2vw, 30px);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .fact-num .hi {
+      color: var(--accent);
+    }
+
+    .fact-label {
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: var(--ink-body);
+      font-weight: 500;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-right-panel {
+        align-items: flex-start;
+      }
+
+      .facts-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .fact-item:nth-child(2) {
+        border-right: 0;
+      }
+
+      .fact-item:nth-child(3),
+      .fact-item:nth-child(4) {
+        border-top: 1px solid var(--line);
+      }
+
+      .fact-item:nth-child(3) {
+        padding-left: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        min-height: auto;
+        padding-top: 82px;
+        padding-bottom: 44px;
+      }
+
+      .hero-meta-card {
+        padding: 16px;
+        grid-template-columns: 68px 1fr;
+        gap: 14px;
+      }
+
+      .avatar-slot {
+        width: 68px;
+        height: 82px;
+      }
+
+      .facts-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .fact-item {
+        border-right: 0 !important;
+        padding: 14px 0 !important;
+        border-top: 1px solid var(--line);
+      }
+
+      .fact-item:first-child {
+        border-top: 0;
+      }
+    }
+
+    /* ==========================================================================
+       7. STICKY STORY STAGE (01 / ABOUT ME & 02 / CORE DISCIPLINES)
+       ========================================================================== */
+    .story {
+      position: relative;
+      z-index: 1;
+      height: 250svh;
+    }
+
+    .story-stick {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .story-frame {
+      position: relative;
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      height: 100%;
+      padding: 0 var(--gutter);
+    }
+
+    .story-panel {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(560px, 46vw);
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity, transform;
+    }
+
+    .story-panel--right {
+      right: var(--gutter);
+    }
+
+    .story-panel--left {
+      left: var(--gutter);
+    }
+
+    .story-panel.is-visible {
+      pointer-events: auto;
+    }
+
+    .story-panel h2 {
+      font-family: "Archivo", sans-serif;
+      font-weight: 900;
+      font-stretch: 125%;
+      text-transform: uppercase;
+      font-size: clamp(32px, 4vw, 56px);
+      line-height: 0.92;
+      letter-spacing: -0.025em;
+      margin-top: 22px;
+    }
+
+    .story-body {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: clamp(14.5px, 1.15vw, 16.5px);
+      line-height: 1.48;
+      color: #46423d;
+      font-stretch: 106%;
+      font-weight: 450;
+      max-width: 52ch;
+    }
+
+    .story-body .hi {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .story-lang-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      align-self: flex-start;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.58);
+      border: 1px solid var(--line);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .story-dashes {
+      position: absolute;
+      bottom: max(96px, calc(116 * var(--n)));
+      left: var(--gutter);
+      display: flex;
+      gap: 8px;
+      transition: left 0.6s var(--ease-out), opacity 0.35s ease;
+    }
+
+    .story-dashes.on-right {
+      left: calc(100% - var(--gutter) - 100px);
+    }
+
+    .dash-track {
+      width: 46px;
+      height: 2.5px;
+      background: var(--line);
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .dash-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--ink);
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+
+    /* Profile / Studio preview card on opposite side of sticky panel */
+    .story-visual-card {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(400px, 37vw);
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(11, 11, 11, 0.12);
+      border-radius: 18px;
+      padding: 24px;
+      transition: opacity 0.45s ease, transform 0.6s var(--ease-out);
+    }
+
+    .story-visual-card--left {
+      left: var(--gutter);
+    }
+
+    .story-visual-card--right {
+      right: var(--gutter);
+    }
+
+    .portrait-frame {
+      aspect-ratio: 4 / 4.3;
+      border-radius: 12px;
+      background: linear-gradient(150deg, #ded9d0 0%, #c7c0b4 100%);
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .portrait-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      transition: transform 0.8s var(--ease-out);
+      animation: avatar-float 7s ease-in-out infinite;
+    }
+
+    .story-visual-card:hover .portrait-frame img {
+      transform: scale(1.045);
+    }
+
+    @keyframes avatar-float {
+      0%, 100% { transform: scale(1.01) translateY(0); }
+      50% { transform: scale(1.03) translateY(-4px); }
+    }
+
+    .portrait-monogram {
+      font-weight: 900;
+      font-stretch: 125%;
+      font-size: clamp(54px, 5vw, 72px);
+      letter-spacing: -0.05em;
+      line-height: 0.9;
+      color: var(--ink);
+    }
+
+    .portrait-sub {
+      margin-top: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    .portrait-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-body);
+    }
+
+    @media (max-width: 960px) {
+      .story {
+        height: auto;
+        padding: 48px 0 24px;
+      }
+
+      .story-stick {
+        position: static;
+        height: auto;
+        overflow: visible;
+      }
+
+      .story-frame {
+        display: flex;
+        flex-direction: column;
+        gap: 36px;
+        height: auto;
+      }
+
+      .story-panel,
+      .story-visual-card {
+        position: static;
+        transform: none !important;
+        width: 100%;
+        opacity: 1 !important;
+        pointer-events: auto;
+      }
+
+      .story-visual-card {
+        max-width: 420px;
+        margin: 0 auto;
+      }
+
+      .story-dashes {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       8. WHAT I DO (6 Service Pillars Grid)
+       ========================================================================== */
+    .section {
+      position: relative;
+      z-index: 2;
+      padding: clamp(64px, 8vw, 112px) 0;
+    }
+
+    .section--alt {
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bg-mid) 55%, var(--bg-light) 100%);
+    }
+
+    .section--paper {
+      background: var(--bg-light);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: clamp(32px, 4.5vw, 52px);
+    }
+
+    .section-lead {
+      max-width: 44ch;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink-body);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .service-card {
+      padding: clamp(24px, 2.8vw, 36px);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.28);
+      transition: background 0.35s ease, transform 0.35s var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 220px;
+    }
+
+    .service-card:hover {
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .service-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .service-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      color: var(--mute);
+    }
+
+    .service-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--line-strong);
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .service-card:hover .service-dot {
+      background: var(--accent);
+      transform: scale(1.35);
+    }
+
+    .service-card h3 {
+      font-family: "Archivo", sans-serif;
+      font-weight: 850;
+      font-stretch: 115%;
+      font-size: clamp(19px, 1.5vw, 23px);
+      line-height: 1.1;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--ink-body);
+    }
+
+    @media (max-width: 960px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       9. EXPERIENCE TIMELINE
+       ========================================================================== */
+    .exp-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 24px 48px;
+      padding: clamp(28px, 3.6vw, 44px) 0;
+      border-bottom: 1px solid var(--line);
+      transition: background 0.3s ease;
+    }
+
+    .exp-period {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .exp-company {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .exp-loc {
+      font-size: 12.5px;
+      color: var(--mute);
+      margin-top: 4px;
+    }
+
+    .exp-role {
+      font-family: "Archivo", sans-serif;
+      font-weight: 900;
+      font-stretch: 120%;
+      font-size: clamp(22px, 2.2vw, 30px);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    .exp-desc {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink-body);
+      max-width: 68ch;
+      margin-bottom: 16px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.5);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+
+    @media (max-width: 820px) {
+      .exp-item {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+
+    /* ==========================================================================
+       10. FEATURED WORK / CASE STUDIES (Novu Partners Track + Detail Modal)
+       ========================================================================== */
+    .work-section {
+      position: relative;
+      z-index: 2;
+      padding: clamp(64px, 8vw, 100px) 0 clamp(48px, 6vw, 72px);
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bg-mid) 60%, var(--bg-light) 100%);
+      overflow: hidden;
+    }
+
+    .track-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .track-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.65);
+      display: grid;
+      place-items: center;
+      transition: background 0.25s ease, transform 0.25s ease, color 0.25s ease;
+    }
+
+    .track-btn:hover {
+      background: var(--ink);
+      color: #fff;
+      transform: scale(1.06);
+    }
+
+    .case-track {
+      display: flex;
+      gap: clamp(14px, 1.5vw, 22px);
+      padding: 12px var(--gutter) 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .case-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .case-track.dragging {
+      cursor: grabbing;
+    }
+
+    .case-card {
+      flex: 0 0 clamp(275px, 27vw, 370px);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.55s var(--ease-out), box-shadow 0.55s var(--ease-out);
+    }
+
+    .case-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(11, 11, 11, 0.08);
+    }
+
+    .case-art {
+      position: relative;
+      aspect-ratio: 1.25 / 1;
+      background: #d8d4cd;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px;
+      filter: grayscale(0.72) contrast(1.04);
+      transition: filter 0.7s ease, transform 0.9s var(--ease-out);
+    }
+
+    .case-card:hover .case-art {
+      filter: grayscale(0) contrast(1.02);
+    }
+
+    .case-art::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.16;
+      background-image: radial-gradient(var(--ink) 1px, transparent 1px);
+      background-size: 16px 16px;
+      pointer-events: none;
+    }
+
+    .case-art--steel { background: linear-gradient(135deg, #dcd7cf 0%, #b8b1a7 100%); }
+    .case-art--eye { background: linear-gradient(135deg, #e5e8ec 0%, #c8d1dc 100%); }
+    .case-art--food { background: linear-gradient(135deg, #efe2cf 0%, #dfb889 100%); }
+    .case-art--poly { background: linear-gradient(135deg, #e1e3dc 0%, #bdc2b2 100%); }
+    .case-art--hosp { background: linear-gradient(135deg, #ede5df 0%, #d5c1b3 100%); }
+
+    .case-art-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .case-art-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--ink);
+    }
+
+    .case-art-title {
+      position: relative;
+      z-index: 1;
+      font-family: "Archivo", sans-serif;
+      font-weight: 900;
+      font-stretch: 125%;
+      font-size: 28px;
+      line-height: 0.95;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      transition: transform 0.8s var(--ease-out);
+    }
+
+    .case-card:hover .case-art-title {
+      transform: scale(1.03);
+    }
+
+    .case-art-sub {
+      position: relative;
+      z-index: 1;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(11, 11, 11, 0.68);
+      margin-top: 6px;
+    }
+
+    .case-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .case-sector {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .case-body h3 {
+      font-family: "Archivo", sans-serif;
+      font-weight: 850;
+      font-stretch: 112%;
+      font-size: 20px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .case-body p {
+      font-size: 13.8px;
+      line-height: 1.5;
+      color: var(--ink-body);
+    }
+
+    .case-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .case-services {
+      font-size: 11.5px;
+      color: var(--mute);
+      font-weight: 600;
+    }
+
+    .case-detail-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      transition: color 0.25s ease;
+    }
+
+    .case-detail-btn:hover {
+      color: var(--accent);
+    }
+
+    .track-progress-wrap {
+      margin: 28px var(--gutter) 0;
+      height: 2px;
+      background: var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .track-progress-fill {
+      height: 100%;
+      background: var(--ink);
+      width: 30%;
+      transition: width 0.08s linear;
+    }
+
+    @media (max-width: 860px) {
+      .case-art {
+        filter: grayscale(0.25);
+      }
+
+      .case-card {
+        flex: 0 0 clamp(260px, 78vw, 350px);
+      }
+
+      .case-footer {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+    }
+
+    /* ==========================================================================
+       11. WORK SAMPLES (Google Docs & Google Sheets)
+       ========================================================================== */
+    .samples-group + .samples-group {
+      margin-top: 48px;
+    }
+
+    .samples-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+
+    .samples-group-head h3 {
+      font-family: "Archivo", sans-serif;
+      font-weight: 850;
+      font-stretch: 118%;
+      font-size: 20px;
+      text-transform: uppercase;
+      letter-spacing: -0.015em;
+    }
+
+    .samples-count {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    .samples-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .sample-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: border-color 0.3s ease, transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+    }
+
+    .sample-card:hover {
+      border-color: var(--ink);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(11, 11, 11, 0.06);
+    }
+
+    .sample-type {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mute);
+      margin-bottom: 10px;
+    }
+
+    .sample-type--doc::before,
+    .sample-type--sheet::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--ink);
+    }
+
+    .sample-type--sheet::before {
+      background: var(--accent);
+    }
+
+    .sample-card h4 {
+      font-family: "Archivo", sans-serif;
+      font-weight: 850;
+      font-stretch: 112%;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .sample-card p {
+      font-size: 14px;
+      line-height: 1.52;
+      color: var(--ink-body);
+    }
+
+    .doc-link-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .doc-link-btn:hover {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    @media (max-width: 760px) {
+      .samples-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       12. SKILLS, CERTIFICATIONS, EDUCATION & PROJECTS
+       ========================================================================== */
+    .credentials-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: clamp(28px, 4vw, 56px);
+    }
+
+    .cred-block {
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: clamp(22px, 2.8vw, 32px);
+    }
+
+    .cred-heading {
+      font-family: "Archivo", sans-serif;
+      font-weight: 900;
+      font-stretch: 120%;
+      font-size: 20px;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .skill-group + .skill-group {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .skill-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-pill {
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 600;
+      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    }
+
+    .skill-pill:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .edu-list,
+    .cert-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .edu-item {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .edu-item:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .edu-degree {
+      font-weight: 800;
+      font-size: 15.5px;
+      line-height: 1.3;
+    }
+
+    .edu-school {
+      font-size: 13.5px;
+      color: var(--ink-body);
+      margin-top: 3px;
+    }
+
+    .edu-grade {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .cert-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .cert-item:last-child {
+      border-bottom: 0;
+    }
+
+    .cert-org {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mute);
+      flex-shrink: 0;
+    }
+
+    .projects-row {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .credentials-grid,
+      .projects-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       13. CONTACT & EDITORIAL FOOTER
+       ========================================================================== */
+    .contact-section {
+      position: relative;
+      z-index: 2;
+      background: var(--bg-light);
+      border-top: 1px solid var(--line);
+      padding-top: clamp(64px, 8vw, 108px);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+    }
+
+    .contact-heading {
+      font-family: "Archivo", sans-serif;
+      font-weight: 900;
+      font-stretch: 125%;
+      text-transform: uppercase;
+      font-size: clamp(34px, 4.4vw, 58px);
+      line-height: 0.94;
+      letter-spacing: -0.025em;
+      margin-top: 16px;
+    }
+
+    .contact-copy {
+      margin-top: 18px;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--ink-body);
+      max-width: 42ch;
+    }
+
+    .contact-details {
+      margin-top: 28px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-row span {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    .contact-row a,
+    .contact-row strong {
+      font-size: 15.5px;
+      font-weight: 700;
+      transition: color 0.25s ease;
+    }
+
+    .contact-row a:hover {
+      color: var(--accent);
+    }
+
+    .contact-form {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: clamp(22px, 3vw, 34px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mute);
+      margin-bottom: 7px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 15px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg-light);
+      color: var(--ink);
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--ink);
+      background: #fff;
+    }
+
+    .field textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-status {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      min-height: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Footer Grid (Novu® pattern) */
+    .site-footer {
+      margin-top: clamp(56px, 7vw, 88px);
+      padding-top: 48px;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr auto auto auto;
+      gap: 36px 52px;
+      padding-bottom: 36px;
+    }
+
+    .footer-quote {
+      font-family: "Archivo", sans-serif;
+      font-weight: 900;
+      font-stretch: 125%;
+      font-size: 21px;
+      line-height: 1.04;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-sub {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--mute);
+      font-weight: 500;
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      color: #4f4b45;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--ink);
+    }
+
+    .footer-link:hover .arrow {
+      color: var(--accent);
+      transform: translate(2px, -2px);
+    }
+
+    .footer-link .arrow {
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    .legal-row {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 44px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 28px;
+      font-size: 10px;
+      letter-spacing: 0.34em;
+      font-weight: 700;
+      font-stretch: 125%;
+      text-transform: uppercase;
+    }
+
+    .legal-mute {
+      color: var(--mute);
+    }
+
+    .legal-spacer {
+      flex: 1;
+    }
+
+    @media (max-width: 860px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+
+      .footer-span {
+        grid-column: 1 / -1;
+      }
+
+      .legal-row {
+        padding-bottom: 100px;
+        letter-spacing: 0.16em;
+        gap: 12px 18px;
+      }
+
+      .legal-spacer {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       14. CASE STUDY & CV MODALS
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(11, 11, 11, 0.5);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88svh;
+      overflow-y: auto;
+      background: var(--bg-light);
+      color: var(--ink);
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      padding: clamp(24px, 4vw, 40px);
+      position: relative;
+      transform: translateY(20px) scale(0.98);
+      transition: transform 0.4s var(--ease-out);
+    }
+
+    .modal-backdrop.open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--accent);
+      transform: rotate(90deg);
+    }
+
+    .modal-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .modal-title {
+      font-family: "Archivo", sans-serif;
+      font-weight: 900;
+      font-stretch: 120%;
+      font-size: clamp(26px, 3vw, 36px);
+      text-transform: uppercase;
+      letter-spacing: -0.025em;
+      line-height: 1;
+      margin-bottom: 16px;
+      padding-right: 44px;
+    }
+
+    .modal-section {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .modal-section h4 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--mute);
+      margin-bottom: 8px;
+    }
+
+    .modal-section p {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--ink-body);
+    }
+
+    .thumb-placeholder {
+      margin-top: 12px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--mute);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       15. REDUCED MOTION & PRELOAD STATE
+       ========================================================================== */
+    body.pre .hero-reveal {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .grain-layer {
+        display: none;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body class="pre" id="top">
+  <!-- Studio Grain & Vignette Overlays -->
+  <div class="grain-layer" aria-hidden="true"></div>
+  <div class="vignette-layer" aria-hidden="true"></div>
+
+  <!-- Fixed Top Navigation -->
+  <header class="top-nav">
+    <div class="nav-left">
+      <a href="#work" class="pill-btn nav-hide-on-scroll hero-reveal">
+        <span class="pill-label">View My Work</span>
+        <span class="pill-circle" aria-hidden="true">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor">
+            <path d="M2.5 1.2 L9 5 L2.5 8.8 z" />
+          </svg>
+        </span>
+      </a>
+
+      <a href="#top" class="mini-logo" aria-label="Hishma M Home">
+        Hishma M<sup>®</sup>
+      </a>
+    </div>
+
+    <div class="nav-center-label nav-hide-on-scroll hero-reveal">
+      Digital Marketing · Chennai
+    </div>
+
+    <div class="nav-right">
+      <a href="#samples" class="pill-btn nav-hide-on-scroll hero-reveal">
+        <span class="pill-label">Work Samples</span>
+        <span class="pill-circle" aria-hidden="true">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <line x1="3.5" y1="2" x2="3.5" y2="8" />
+            <line x1="6.5" y1="2" x2="6.5" y2="8" />
+          </svg>
+        </span>
+      </a>
+
+      <button class="menu-btn hero-reveal" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-Screen Menu Overlay -->
+  <nav class="menu-overlay" id="menu-overlay" aria-label="Main navigation">
+    <ul class="menu-list">
+      <li class="menu-item"><a href="#top" class="menu-link"><span class="num">01</span>Home</a></li>
+      <li class="menu-item"><a href="#about" class="menu-link"><span class="num">02</span>About</a></li>
+      <li class="menu-item"><a href="#work" class="menu-link"><span class="num">03</span>Work</a></li>
+      <li class="menu-item"><a href="#experience" class="menu-link"><span class="num">04</span>Experience</a></li>
+      <li class="menu-item"><a href="#skills" class="menu-link"><span class="num">05</span>Skills</a></li>
+      <li class="menu-item"><a href="#contact" class="menu-link"><span class="num">06</span>Contact</a></li>
+    </ul>
+
+    <div class="menu-meta">
+      <span>Chennai, Tamil Nadu, India</span>
+      <a href="mailto:hishmamujibur@gmail.com">hishmamujibur@gmail.com</a>
+      <a href="https://www.linkedin.com/in/hishma-mujibur-rahman-1518782b9/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    </div>
+  </nav>
+
+  <!-- Fixed Bottom Bar (Novubar Keyboard Stop Switcher) -->
+  <div class="bottom-bar" aria-label="Quick section navigation">
+    <div class="bar-left hero-reveal">
+      <a href="#experience" class="pill-btn">
+        <span class="pill-label">Experience</span>
+        <span class="pill-circle" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+            <circle cx="4" cy="4" r="2" />
+            <circle cx="12" cy="12" r="2" />
+            <path d="M6 4 C11 4, 5 12, 10 12" />
+          </svg>
+        </span>
+      </a>
+
+      <button class="icon-circle-btn" id="random-case-btn" aria-label="Open a featured case study" title="Explore random case study">
+        <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+          <path d="M4 6 L10 11 L18 11 L24 6 L22 18 L14 23 L6 18 Z" fill="#0b0b0b" />
+          <rect x="8.6" y="12.6" width="10.8" height="3.4" rx="1.4" fill="#5cb6fa" />
+          <circle cx="14" cy="19.5" r="1.2" fill="#e9e6e1" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="switch-group hero-reveal">
+      <span class="switch-hint">Press</span>
+      <button class="novubar-key" id="novubar-btn" type="button" title="Press Space or click to step through sections">
+        Hishmabar <span id="stop-indicator" style="opacity:.65;">01/05</span>
+      </button>
+      <span class="switch-hint">To Switch</span>
+    </div>
+
+    <div class="bar-right hero-reveal">
+      <a href="#contact" class="index-link">
+        <span>Let's Talk</span>
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M2 10 L10 2 M4 2 H10 V8" />
+        </svg>
+      </a>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       STAGE: SCROLL-SCRUBBED STUDIO CANVAS + HERO + STICKY ABOUT STORY
+       ======================================================================== -->
+  <div class="stage" id="stage">
+    <!-- Scroll-scrubbed studio canvas -->
+    <div class="scene" aria-hidden="true">
+      <canvas id="studio-canvas"></canvas>
+    </div>
+
+    <!-- 1. HOME - HERO -->
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero-wordmark" id="hero-wordmark" aria-label="Hishma M">
+          <span class="word-part" data-chars="HISHMA">HISHMA</span>
+          <span class="word-mark-badge hero-reveal" aria-hidden="true">M</span>
+          <span class="word-part" data-chars="STUDIO">STUDIO</span>
+        </h1>
+
+        <div class="hero-grid">
+          <div>
+            <h2 class="hero-headline hero-reveal">
+              Content that gets noticed<span class="accent-dot">.</span> SEO that gets found<span class="accent-dot">.</span>
+            </h2>
+            <p class="hero-sub hero-reveal">
+              Hishma M – Digital Marketing and Content Creation professional from Chennai. I plan, write and publish
+              social media content, scripts and SEO blogs for brands across construction, healthcare, food and manufacturing.
+            </p>
+
+            <div class="hero-actions hero-reveal">
+              <a href="#work" class="pill-btn pill-btn--dark">
+                <span class="pill-label">View My Work</span>
+                <span class="pill-circle" aria-hidden="true">
+                  <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                    <path d="M2 8 L8 2 M4 2 H8 V6" />
+                  </svg>
+                </span>
+              </a>
+
+              <button type="button" class="pill-btn" id="download-cv-btn">
+                <span class="pill-label">Download CV</span>
+                <span class="pill-circle" aria-hidden="true">
+                  <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                    <path d="M5 1.5 V7 M2.5 5 L5 7.5 L7.5 5 M2 8.8 H8" />
+                  </svg>
+                </span>
+              </button>
+
+              <a href="#contact" class="pill-btn">
+                <span class="pill-label">Let's Talk</span>
+                <span class="pill-circle" aria-hidden="true">
+                  <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor">
+                    <circle cx="5" cy="5" r="2.2" />
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-right-panel">
+            <div class="studio-tag-row hero-reveal">
+              <span>CHN · PORTFOLIO 26</span>
+              <svg class="arrow-loop" viewBox="0 0 48 10" fill="none" stroke="#0b0b0b" stroke-width="1.3">
+                <line x1="0" y1="5" x2="44" y2="5" />
+                <polyline points="39,1 45,5 39,9" />
+              </svg>
+            </div>
+
+            <div class="hero-meta-card hero-reveal">
+              <div class="avatar-slot">
+                <img src="./assets/profile-avatar.jpg" alt="Hishma M animated 3D portrait" />
+              </div>
+              <div class="meta-card-copy">
+                <strong>Hishma M</strong>
+                <span>Digital Marketer &amp; Content Creator · MBA (SRM IST)</span>
+                <span class="meta-card-status">Available for Roles &amp; Brands</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Facts Strip -->
+      <div class="container">
+        <div class="facts-strip hero-reveal">
+          <div class="fact-item">
+            <span class="fact-num">03<span class="hi">+</span></span>
+            <span class="fact-label">Agency and corporate roles across digital &amp; creative teams</span>
+          </div>
+          <div class="fact-item">
+            <span class="fact-num">08<span class="hi">+</span></span>
+            <span class="fact-label">Brands handled across construction, healthcare, food &amp; manufacturing</span>
+          </div>
+          <div class="fact-item">
+            <span class="fact-num">05</span>
+            <span class="fact-label">Platforms: Instagram, YouTube, LinkedIn, Facebook, Pinterest</span>
+          </div>
+          <div class="fact-item">
+            <span class="fact-num">9.4</span>
+            <span class="fact-label">MBA, SRM Institute of Science and Technology (Chennai)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME (Sticky Scroll-Scrubbed Story Stage) -->
+    <section class="story" id="about">
+      <div class="story-stick">
+        <div class="story-frame">
+          <!-- Visual Anchor Card (transitions sides opposite active panel) -->
+          <aside class="story-visual-card story-visual-card--left" id="story-visual">
+            <div class="portrait-frame">
+              <img src="./assets/profile-avatar.jpg" alt="Hishma M – 3D Animated Profile Portrait" />
+            </div>
+            <div class="portrait-footer">
+              <span>Tamil &amp; English</span>
+              <span style="color: var(--accent);">MBA · Business Analytics</span>
+            </div>
+          </aside>
+
+          <!-- Panel 01: About Me -->
+          <article class="story-panel story-panel--right" id="panel-01">
+            <div class="sec-kicker">01 / About Me</div>
+            <h2>
+              <span class="mask-line"><span class="mask-inner">Ideas into</span></span>
+              <span class="mask-line"><span class="mask-inner">Content That Stops</span></span>
+            </h2>
+            <div class="story-body">
+              <p>
+                I’m <span class="hi">Hishma</span>, a digital marketer and content creator based in Chennai. I work with
+                brands to turn ideas into scripts, captions, blogs and content calendars that people actually stop to read and watch.
+              </p>
+              <p>
+                My experience spans advertising agencies and a corporate marketing team. I have managed several brand
+                accounts at once, written SEO-focused blog articles, scripted reels and videos, and published content
+                through Meta Business Suite.
+              </p>
+            </div>
+          </article>
+
+          <!-- Panel 02: Analytics & Strategy -->
+          <article class="story-panel story-panel--left" id="panel-02">
+            <div class="sec-kicker">02 / Strategy &amp; Data</div>
+            <h2>
+              <span class="mask-line"><span class="mask-inner">Built on</span></span>
+              <span class="mask-line"><span class="mask-inner">Analytics &amp; Craft</span></span>
+            </h2>
+            <div class="story-body">
+              <p>
+                I stay close to clients so the content matches their goals and brand guidelines, turning every brief into
+                structured execution.
+              </p>
+              <p>
+                My MBA in Business Administration and training in business analytics mean I don’t just create content. I
+                check what worked using <span class="hi">Google Analytics, Excel, Tableau and Power BI</span>, and use that
+                to plan what comes next.
+              </p>
+              <span class="story-lang-pill">Languages: Tamil · English</span>
+            </div>
+          </article>
+
+          <!-- Progress Dashes -->
+          <div class="story-dashes on-right" id="story-dashes" aria-hidden="true">
+            <div class="dash-track"><div class="dash-fill" id="dash-1"></div></div>
+            <div class="dash-track"><div class="dash-fill" id="dash-2"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========================================================================
+       3. WHAT I DO (6 Core Capabilities)
+       ======================================================================== -->
+  <section class="section section--paper" id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="sec-kicker">02B / What I Do</div>
+          <h2 class="sec-title">End-to-End<br />Content Execution</h2>
+        </div>
+        <p class="section-lead">
+          From creative hooks and production scripts to keyword research, Meta scheduling and analytics insights — every deliverable is built to earn attention and measurable growth.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card reveal">
+          <div class="service-top">
+            <span class="service-num">01 /</span>
+            <span class="service-dot"></span>
+          </div>
+          <div>
+            <h3>Social media management</h3>
+            <p>Monthly content calendars, captions, scheduling and publishing through Meta Business Suite.</p>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-top">
+            <span class="service-num">02 /</span>
+            <span class="service-dot"></span>
+          </div>
+          <div>
+            <h3>Scriptwriting &amp; storytelling</h3>
+            <p>Hooks, concepts and scripts for reels, videos and promotions.</p>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-top">
+            <span class="service-num">03 /</span>
+            <span class="service-dot"></span>
+          </div>
+          <div>
+            <h3>SEO content writing</h3>
+            <p>Researched blog articles and website content written to rank and to be read.</p>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-top">
+            <span class="service-num">04 /</span>
+            <span class="service-dot"></span>
+          </div>
+          <div>
+            <h3>Campaign execution</h3>
+            <p>Planning and running social media campaigns that build awareness and engagement.</p>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-top">
+            <span class="service-num">05 /</span>
+            <span class="service-dot"></span>
+          </div>
+          <div>
+            <h3>Client coordination</h3>
+            <p>Understanding the brief, brand guidelines and expectations, and keeping everything on schedule.</p>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-top">
+            <span class="service-num">06 /</span>
+            <span class="service-dot"></span>
+          </div>
+          <div>
+            <h3>Reporting &amp; analytics</h3>
+            <p>Turning engagement and traffic data into simple, useful insights.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. EXPERIENCE TIMELINE
+       ======================================================================== -->
+  <section class="section" id="experience">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="sec-kicker">03 / Experience</div>
+          <h2 class="sec-title">Agency &amp; Corporate<br />Track Record</h2>
+        </div>
+        <p class="section-lead">
+          Hands-on execution across multi-industry corporate marketing and fast-paced advertising agency client accounts.
+        </p>
+      </div>
+
+      <div class="exp-list">
+        <article class="exp-item reveal">
+          <div>
+            <div class="exp-period">October 2026 – December 2026</div>
+            <div class="exp-company">Rohaan Constructions Pvt. Ltd.</div>
+            <div class="exp-loc">Chennai</div>
+          </div>
+          <div>
+            <h3 class="exp-role">Content Creator</h3>
+            <p class="exp-desc">
+              Created digital content for in-house brands across multiple industries: Rohaan Constructions, NewGen
+              Multi-Speciality Hospital, NewGen Clinics and Rohaan Hotels. Developed creative concepts, headlines and
+              scripts for reels, videos and digital promotions, and contributed to content planning and execution across platforms.
+            </p>
+            <div class="tag-row">
+              <span class="tag-chip">Rohaan Constructions</span>
+              <span class="tag-chip">NewGen Multi-Speciality Hospital</span>
+              <span class="tag-chip">NewGen Clinics</span>
+              <span class="tag-chip">Rohaan Hotels</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-item reveal">
+          <div>
+            <div class="exp-period">May 2026 – October 2026 · 6 months</div>
+            <div class="exp-company">EUMAXINDIA (Advertising Agency)</div>
+            <div class="exp-loc">Chennai</div>
+          </div>
+          <div>
+            <h3 class="exp-role">Social Media Executive</h3>
+            <p class="exp-desc">
+              Managed social media content for multiple client accounts across different sectors, including SSI, Anil
+              Foods, Shaya Polymers and Dr Manu Mathew (UK). Wrote captions, promotional copy and scripts, researched and
+              wrote SEO-focused blog articles, and planned, scheduled and published content using Meta Business Suite.
+              Worked directly with clients to understand their requirements and brand guidelines.
+            </p>
+            <div class="tag-row">
+              <span class="tag-chip">SSI TMT Bars</span>
+              <span class="tag-chip">Anil Foods</span>
+              <span class="tag-chip">Shaya Polymers</span>
+              <span class="tag-chip">Dr Manu Mathew (UK)</span>
+              <span class="tag-chip">Meta Business Suite</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-item reveal">
+          <div>
+            <div class="exp-period">June 2025 – September 2025</div>
+            <div class="exp-company">Digitally Inspired Media</div>
+            <div class="exp-loc">Chennai</div>
+          </div>
+          <div>
+            <h3 class="exp-role">Social Media Content Creator</h3>
+            <p class="exp-desc">
+              Created content for Instagram, YouTube, LinkedIn, Facebook and Pinterest. Developed audience-focused ideas
+              and strategies, supported brand awareness and engagement campaigns, monitored industry trends, and prepared content calendars.
+            </p>
+            <div class="tag-row">
+              <span class="tag-chip">Instagram</span>
+              <span class="tag-chip">YouTube</span>
+              <span class="tag-chip">LinkedIn</span>
+              <span class="tag-chip">Facebook</span>
+              <span class="tag-chip">Pinterest</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. FEATURED WORK (Draggable / Auto-Drifting Case Studies Carousel)
+       ======================================================================== -->
+  <section class="work-section" id="work">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="sec-kicker">04 / Featured Work</div>
+          <h2 class="sec-title">Selected<br />Case Studies</h2>
+        </div>
+
+        <div class="track-controls">
+          <button class="track-btn" id="track-prev" aria-label="Previous case study">←</button>
+          <button class="track-btn" id="track-next" aria-label="Next case study">→</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-track" id="case-track" aria-label="Featured client case studies">
+      <!-- Cards injected via JS so carousel duplication & modal opening stay DRY -->
+    </div>
+
+    <div class="track-progress-wrap" aria-hidden="true">
+      <div class="track-progress-fill" id="track-progress"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5A. WORK SAMPLES (Google Docs & Google Sheets)
+       ======================================================================== -->
+  <section class="section section--paper" id="samples">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="sec-kicker">05 / Work Samples</div>
+          <h2 class="sec-title">Word Docs &amp;<br />SEO Spreadsheets</h2>
+        </div>
+        <p class="section-lead">
+          Live deliverables — content banks, social calendars, SEO blog drafts and multi-tab technical SEO trackers. Every link opens in a new tab.
+        </p>
+      </div>
+
+      <!-- Word Documents -->
+      <div class="samples-group reveal">
+        <div class="samples-group-head">
+          <h3>Word Documents (Google Docs)</h3>
+          <span class="samples-count">04 Documents</span>
+        </div>
+
+        <div class="samples-grid">
+          <article class="sample-card">
+            <div>
+              <div class="sample-type sample-type--doc">Google Doc · 01</div>
+              <h4>Anil Foods – Instagram Content Bank</h4>
+              <p>Reel concepts written in a hook-and-body format, starting with the cinematic launch reel for Anil Jaggery Powder.</p>
+            </div>
+            <a
+              href="https://docs.google.com/document/d/12vmWV4Kxdr0J2Mi1p7YDnFQsqjs013bLezmaDlCJcqs/edit?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="doc-link-btn"
+            >
+              Open document <span>↗</span>
+            </a>
+          </article>
+
+          <article class="sample-card">
+            <div>
+              <div class="sample-type sample-type--doc">Google Doc · 02</div>
+              <h4>Shaya – Content Calendar 2026</h4>
+              <p>A 2026 content calendar for the brand’s social media.</p>
+            </div>
+            <a
+              href="https://docs.google.com/document/d/1365oYoO4xKg7Hrwpb-WK8MWCScg56gD89y22s0H7hoE/edit?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="doc-link-btn"
+            >
+              Open document <span>↗</span>
+            </a>
+          </article>
+
+          <article class="sample-card">
+            <div>
+              <div class="sample-type sample-type--doc">Google Doc · 03</div>
+              <h4>SSI – Social Media Calendar</h4>
+              <p>A social media content calendar for SSI TMT Bars.</p>
+            </div>
+            <a
+              href="https://docs.google.com/document/d/1Yv-yBmaBIh85_G4CfISiIZfbxWXJLqyNICNMtKCsF3g/edit?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="doc-link-btn"
+            >
+              Open document <span>↗</span>
+            </a>
+          </article>
+
+          <article class="sample-card">
+            <div>
+              <div class="sample-type sample-type--doc">Google Doc · 04</div>
+              <h4>Dr Manu Mathew – Blogs</h4>
+              <p>SEO-focused blog articles for a UK eye surgeon’s website.</p>
+            </div>
+            <a
+              href="https://docs.google.com/document/d/1Ne65TfVsWVR50mXY8sf2nbCVR_fmHLAX9ezwV1mbBpY/edit?tab=t.0"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="doc-link-btn"
+            >
+              Open document <span>↗</span>
+            </a>
+          </article>
+        </div>
+      </div>
+
+      <!-- Excel Sheets -->
+      <div class="samples-group reveal">
+        <div class="samples-group-head">
+          <h3>Excel Sheets (Google Sheets)</h3>
+          <span class="samples-count">02 Spreadsheets</span>
+        </div>
+
+        <div class="samples-grid">
+          <article class="sample-card">
+            <div>
+              <div class="sample-type sample-type--sheet">Google Sheet · 01</div>
+              <h4>Dr. MM Eye Care – SEO Sheet</h4>
+              <p>
+                The site structure of a 16-page website (home, about, 9 service pages, insights, contact and call-to-action
+                pages), plus tabs for keyword targets, on-page SEO, blogs, schema code, alt text, backlinks, local SEO,
+                Google Ads and Analytics and Search Console reports.
+              </p>
+            </div>
+            <a
+              href="https://docs.google.com/spreadsheets/d/1y4EPl19O9Nnx7vAq1vFA7Wzr4miJmTOvKzVxo1Ff4Es/edit?gid=35292886#gid=35292886"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="doc-link-btn"
+            >
+              Open document <span>↗</span>
+            </a>
+          </article>
+
+          <article class="sample-card">
+            <div>
+              <div class="sample-type sample-type--sheet">Google Sheet · 02</div>
+              <h4>SSI TMT Bars – SEO (On Page)</h4>
+              <p>
+                Keyword research split into brand, product and general terms with search volumes, competitor benchmarking,
+                and tabs for location-wise keywords, meta tags, blogs, Google Business Profile, a topical authority
+                content plan, FAQs, backlinks and Analytics and Search Console reports.
+              </p>
+            </div>
+            <a
+              href="https://docs.google.com/spreadsheets/d/1ad_m747AL2bqAnwRgV9oEdVD1DPt_jF5Xlyph31uN_0/edit?gid=1259162647#gid=1259162647"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="doc-link-btn"
+            >
+              Open document <span>↗</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6, 7, 8, 9. SKILLS, CERTIFICATIONS, EDUCATION, PROJECTS
+       ======================================================================== -->
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="sec-kicker">06 / Skills &amp; Credentials</div>
+          <h2 class="sec-title">Toolkit, Education<br />&amp; Research</h2>
+        </div>
+        <p class="section-lead">
+          Combining creative brand storytelling with structured analytics, business education and certified digital marketing expertise.
+        </p>
+      </div>
+
+      <div class="credentials-grid">
+        <!-- Skills Column -->
+        <div class="cred-block reveal">
+          <div class="cred-heading">
+            <span>Skills Matrix</span>
+            <span class="sec-kicker">03 Pillars</span>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-group-label">Marketing and Content</div>
+            <div class="skill-pills">
+              <span class="skill-pill">Digital Marketing</span>
+              <span class="skill-pill">Social Media Marketing</span>
+              <span class="skill-pill">SEO Content Writing</span>
+              <span class="skill-pill">Website Content</span>
+              <span class="skill-pill">Scriptwriting &amp; Storytelling</span>
+              <span class="skill-pill">Social Media Campaign Execution</span>
+              <span class="skill-pill">Client Coordination &amp; Account Handling</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-group-label">Analytics and Tools</div>
+            <div class="skill-pills">
+              <span class="skill-pill">Meta Business Suite</span>
+              <span class="skill-pill">Google Analytics</span>
+              <span class="skill-pill">Excel</span>
+              <span class="skill-pill">Tableau</span>
+              <span class="skill-pill">Power BI</span>
+              <span class="skill-pill">Tally ERP</span>
+              <span class="skill-pill">Python (basic)</span>
+              <span class="skill-pill">SQL (basic)</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-group-label">Strengths</div>
+            <div class="skill-pills">
+              <span class="skill-pill">Creative &amp; Analytical Thinking</span>
+              <span class="skill-pill">Problem-Solving &amp; Adaptability</span>
+              <span class="skill-pill">Time Management</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education & Certifications Column -->
+        <div style="display: flex; flex-direction: column; gap: 24px;">
+          <div class="cred-block reveal">
+            <div class="cred-heading">
+              <span>Education</span>
+              <span class="sec-kicker">Academic</span>
+            </div>
+            <div class="edu-list">
+              <div class="edu-item">
+                <div class="edu-degree">MBA, Business Administration</div>
+                <div class="edu-school">SRM Institute of Science and Technology, Chennai</div>
+                <span class="edu-grade">GPA 9.4</span>
+              </div>
+              <div class="edu-item">
+                <div class="edu-degree">BBA</div>
+                <div class="edu-school">SASTRA Deemed to be University, Kumbakonam</div>
+                <span class="edu-grade">2024 · Grade A</span>
+              </div>
+              <div class="edu-item">
+                <div class="edu-degree">Higher Secondary</div>
+                <div class="edu-school">St. Anne’s Matriculation Higher Secondary School, Kumbakonam</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cred-block reveal">
+            <div class="cred-heading">
+              <span>Certifications</span>
+              <span class="sec-kicker">05 Verified</span>
+            </div>
+            <ul class="cert-list">
+              <li class="cert-item"><span>Digital Marketing and Business Analytics</span><span class="cert-org">Corizo</span></li>
+              <li class="cert-item"><span>Google Analytics for Beginners</span><span class="cert-org">Google Skillshop</span></li>
+              <li class="cert-item"><span>Social Media Analytics</span><span class="cert-org">Google Skillshop</span></li>
+              <li class="cert-item"><span>SEO Certification</span><span class="cert-org">HubSpot Academy</span></li>
+              <li class="cert-item"><span>Digital Marketing with AI</span><span class="cert-org">Tamil Nadu Govt</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Projects & Writing -->
+      <div class="projects-row">
+        <article class="sample-card reveal">
+          <div>
+            <div class="sample-type sample-type--sheet">Projects &amp; Writing · Blog</div>
+            <h4>Self Discovery – Personal Blog (Blogspot)</h4>
+            <p>
+              A blog on self-development, personal growth and learning, with original articles built on research, writing
+              and content planning.
+            </p>
+          </div>
+          <a
+            href="https://draft.blogger.com/u/1/blog/posts/7377075417530805196?pli=1#create"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="doc-link-btn"
+          >
+            Visit Self Discovery <span>↗</span>
+          </a>
+        </article>
+
+        <article class="sample-card reveal">
+          <div>
+            <div class="sample-type sample-type--doc">Academic Research</div>
+            <h4>The Role of Social Media Platforms in Digital Customer Engagement Behaviour</h4>
+            <p>
+              A study of how social media platforms influence customer engagement and consumer behaviour, covering content
+              strategy, user interaction, brand communication and engagement patterns.
+            </p>
+          </div>
+          <span class="tag-chip" style="align-self: flex-start;">Research Monograph</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       10. CONTACT & EDITORIAL FOOTER
+       ======================================================================== -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="reveal">
+          <div class="sec-kicker">07 / Contact</div>
+          <h2 class="contact-heading">Let’s create something people remember.</h2>
+          <p class="contact-copy">
+            Have a brand that needs better content or better search visibility? Send me a message and I’ll get back to you.
+          </p>
+
+          <div class="contact-details">
+            <div class="contact-row">
+              <span>Email</span>
+              <a href="mailto:hishmamujibur@gmail.com">hishmamujibur@gmail.com</a>
+            </div>
+            <div class="contact-row">
+              <span>Phone / WhatsApp</span>
+              <a href="https://wa.me/919361755275" target="_blank" rel="noopener noreferrer">+91 93 6175 5275</a>
+            </div>
+            <div class="contact-row">
+              <span>Location</span>
+              <strong>Chennai, Tamil Nadu, India</strong>
+            </div>
+            <div class="contact-row">
+              <span>LinkedIn</span>
+              <a href="https://www.linkedin.com/in/hishma-mujibur-rahman-1518782b9/" target="_blank" rel="noopener noreferrer">
+                linkedin.com/in/hishma-mujibur-rahman-1518782b9 ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <div class="field">
+            <label for="c-name">Name</label>
+            <input id="c-name" name="name" type="text" placeholder="Your name or brand" required />
+          </div>
+          <div class="field">
+            <label for="c-email">Email</label>
+            <input id="c-email" name="email" type="email" placeholder="you@company.com" required />
+          </div>
+          <div class="field">
+            <label for="c-msg">Message</label>
+            <textarea id="c-msg" name="message" placeholder="Tell me about your brand, content goals, or SEO needs..." required></textarea>
+          </div>
+          <button type="submit" class="pill-btn pill-btn--dark" style="align-self: flex-start;">
+            <span class="pill-label">Send Message</span>
+            <span class="pill-circle" aria-hidden="true">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <path d="M2 8 L8 2 M4 2 H8 V6" />
+              </svg>
+            </span>
+          </button>
+          <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <!-- Editorial Footer -->
+      <footer class="site-footer">
+        <div class="footer-grid">
+          <div class="footer-span">
+            <div class="footer-quote">Content That Gets Noticed.<br />SEO That Gets Found.</div>
+            <div class="footer-sub">Hishma M · Digital Marketing &amp; Content Portfolio</div>
+          </div>
+
+          <div class="footer-span">
+            <div class="footer-quote">Connect<br />With Me</div>
+          </div>
+
+          <div class="footer-col">
+            <a href="#about" class="footer-link">About Me <span class="arrow">↗</span></a>
+            <a href="#work" class="footer-link">Case Studies <span class="arrow">↗</span></a>
+            <a href="#samples" class="footer-link">Work Samples <span class="arrow">↗</span></a>
+            <a href="#experience" class="footer-link">Experience <span class="arrow">↗</span></a>
+          </div>
+
+          <div class="footer-col">
+            <a href="mailto:hishmamujibur@gmail.com" class="footer-link">Email Direct <span class="arrow">↗</span></a>
+            <a href="https://wa.me/919361755275" target="_blank" rel="noopener noreferrer" class="footer-link">WhatsApp <span class="arrow">↗</span></a>
+            <a href="https://www.linkedin.com/in/hishma-mujibur-rahman-1518782b9/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn <span class="arrow">↗</span></a>
+          </div>
+        </div>
+
+        <div class="legal-row">
+          <span class="legal-mute">© 2026 • HISHMA M</span>
+          <span>CHENNAI, TAMIL NADU</span>
+          <span class="legal-spacer"></span>
+          <a href="#top">BACK TO TOP</a>
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Case Study Detail Modal -->
+  <div class="modal-backdrop" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button class="modal-close" id="modal-close" aria-label="Close modal">×</button>
+      <div class="modal-kicker" id="modal-kicker"></div>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- CV Modal (Official CV Page + Save as PDF) -->
+  <div class="modal-backdrop" id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
+    <div class="modal-dialog">
+      <button class="modal-close" id="cv-modal-close" aria-label="Close CV modal">×</button>
+      <div class="modal-kicker">Curriculum Vitae · Hishma M</div>
+      <h3 class="modal-title" id="cv-modal-title">View &amp; Download CV</h3>
+      <p style="font-size: 14.5px; line-height: 1.55; color: var(--ink-body);">
+        Open Hishma M’s full formatted CV (matching the uploaded resume with Education, Experience, Skills, Certifications and Projects) and save it as a PDF in one click.
+      </p>
+      <div class="modal-section">
+        <h4>Quick Actions</h4>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px;">
+          <a href="./cv.html" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--dark">
+            <span class="pill-label">Open &amp; Save CV as PDF</span>
+            <span class="pill-circle" aria-hidden="true">↗</span>
+          </a>
+          <button type="button" class="pill-btn" id="print-cv-btn">
+            <span class="pill-label">Print Current View</span>
+            <span class="pill-circle" aria-hidden="true">⎙</span>
+          </button>
+          <a href="mailto:hishmamujibur@gmail.com?subject=CV%20Request%20%E2%80%93%20Hishma%20M" class="pill-btn">
+            <span class="pill-label">Request PDF via Email</span>
+            <span class="pill-circle" aria-hidden="true">✉</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
+      const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+      /* ------------------------------------------------------------------------
+         1. VIEWPORT UNIT SYNC (--vw without scrollbar)
+         ------------------------------------------------------------------------ */
+      const syncViewportVar = () => {
+        document.documentElement.style.setProperty("--vw", `${document.documentElement.clientWidth}px`);
+      };
+      syncViewportVar();
+      window.addEventListener("resize", syncViewportVar);
+
+      /* ------------------------------------------------------------------------
+         2. CHARACTER SPLITTING & OPENING WEB ANIMATION TIMELINE
+         ------------------------------------------------------------------------ */
+      const wordParts = document.querySelectorAll(".word-part[data-chars]");
+      const charEls = [];
+      wordParts.forEach((part) => {
+        const text = part.getAttribute("data-chars") || "";
+        part.textContent = "";
+        [...text].forEach((letter) => {
+          const span = document.createElement("span");
+          span.className = "ch";
+          span.textContent = letter;
+          part.appendChild(span);
+          charEls.push(span);
+        });
+      });
+
+      const runOpeningTimeline = () => {
+        document.body.classList.remove("pre");
+        if (prefersReducedMotion || typeof Element.prototype.animate !== "function") return;
+
+        const easing = "cubic-bezier(0.16, 1, 0.3, 1)";
+        charEls.forEach((el, i) => {
+          el.animate(
+            [
+              { opacity: 0, transform: "translateY(58%) rotate(4deg)" },
+              { opacity: 1, transform: "translateY(0) rotate(0deg)" }
+            ],
+            { duration: 950, delay: 120 + i * 42, easing, fill: "backwards" }
+          );
+        });
+
+        document.querySelectorAll(".hero .hero-reveal").forEach((el, i) => {
+          el.animate(
+            [
+              { opacity: 0, transform: "translateY(26px)" },
+              { opacity: 1, transform: "translateY(0)" }
+            ],
+            { duration: 850, delay: 420 + i * 65, easing, fill: "backwards" }
+          );
+        });
+
+        document.querySelectorAll(".top-nav .hero-reveal").forEach((el, i) => {
+          el.animate(
+            [
+              { opacity: 0, transform: "translateY(-20px)" },
+              { opacity: 1, transform: "translateY(0)" }
+            ],
+            { duration: 800, delay: 260 + i * 75, easing, fill: "backwards" }
+          );
+        });
+
+        document.querySelectorAll(".bottom-bar .hero-reveal").forEach((el, i) => {
+          const keepCenter = el.classList.contains("switch-group");
+          el.animate(
+            [
+              { opacity: 0, transform: keepCenter ? "translate(-50%, 24px)" : "translateY(24px)" },
+              { opacity: 1, transform: keepCenter ? "translate(-50%, 0)" : "translateY(0)" }
+            ],
+            { duration: 800, delay: 480 + i * 75, easing, fill: "backwards" }
+          );
+        });
+      };
+
+      if (document.fonts && document.fonts.ready) {
+        Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1400))]).then(runOpeningTimeline);
+      } else {
+        runOpeningTimeline();
+      }
+      setTimeout(() => document.body.classList.remove("pre"), 3500);
+
+      /* ------------------------------------------------------------------------
+         3. LENIS SMOOTH SCROLL
+         ------------------------------------------------------------------------ */
+      let lenis = null;
+      if (!prefersReducedMotion && typeof window.Lenis === "function") {
+        lenis = new window.Lenis({
+          lerp: 0.085,
+          smoothWheel: true,
+          wheelMultiplier: 1,
+          anchors: true
+        });
+        const raf = (time) => {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        };
+        requestAnimationFrame(raf);
+      }
+
+      const scrollToTarget = (target) => {
+        if (lenis) {
+          lenis.scrollTo(target, { duration: 1.5 });
+        } else if (typeof target === "number") {
+          window.scrollTo({ top: target, behavior: prefersReducedMotion ? "auto" : "smooth" });
+        } else {
+          const el = document.querySelector(target);
+          if (el) el.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+        }
+      };
+
+      /* ------------------------------------------------------------------------
+         4. MENU OVERLAY & KEYBOARD HISHMABAR STOPS
+         ------------------------------------------------------------------------ */
+      const menuBtn = document.getElementById("menu-toggle");
+      const toggleMenu = (force) => {
+        const open = typeof force === "boolean" ? force : !document.body.classList.contains("menu-open");
+        document.body.classList.toggle("menu-open", open);
+        menuBtn.setAttribute("aria-expanded", String(open));
+      };
+
+      menuBtn.addEventListener("click", () => toggleMenu());
+      document.querySelectorAll(".menu-link").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          toggleMenu(false);
+          const href = link.getAttribute("href");
+          if (href && href.startsWith("#")) {
+            e.preventDefault();
+            scrollToTarget(href === "#top" ? 0 : href);
+          }
+        });
+      });
+
+      const novubarBtn = document.getElementById("novubar-btn");
+      const stopIndicator = document.getElementById("stop-indicator");
+      const stops = ["#top", "#about", "#work", "#samples", "#contact"];
+      let stopIdx = 0;
+
+      const triggerNovubar = () => {
+        stopIdx = (stopIdx + 1) % stops.length;
+        stopIndicator.textContent = `0${stopIdx + 1}/0${stops.length}`;
+        novubarBtn.classList.add("hit");
+        setTimeout(() => novubarBtn.classList.remove("hit"), 140);
+        const dest = stops[stopIdx];
+        scrollToTarget(dest === "#top" ? 0 : dest);
+      };
+
+      novubarBtn.addEventListener("click", triggerNovubar);
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          toggleMenu(false);
+          closeModals();
+        }
+        if (e.code === "Space") {
+          const tag = (document.activeElement?.tagName || "").toLowerCase();
+          if (!["input", "textarea", "button", "a", "select"].includes(tag) && !document.body.classList.contains("menu-open")) {
+            e.preventDefault();
+            triggerNovubar();
+          }
+        }
+      });
+
+      /* ------------------------------------------------------------------------
+         5. SCROLL-SCRUBBED STUDIO CANVAS + STICKY STORY CHOREOGRAPHY
+         ------------------------------------------------------------------------ */
+      const canvas = document.getElementById("studio-canvas");
+      const ctx = canvas.getContext("2d");
+      const stageEl = document.getElementById("stage");
+      const storyEl = document.getElementById("about");
+      const wordmarkEl = document.getElementById("hero-wordmark");
+      const panel1 = document.getElementById("panel-01");
+      const panel2 = document.getElementById("panel-02");
+      const storyVisual = document.getElementById("story-visual");
+      const dashesEl = document.getElementById("story-dashes");
+      const dash1 = document.getElementById("dash-1");
+      const dash2 = document.getElementById("dash-2");
+      const contactEl = document.getElementById("contact");
+
+      let cw = 0;
+      let ch = 0;
+      let dpr = 1;
+      let targetP = 0;
+      let curP = 0;
+      let mouseX = 0.5;
+      let mouseY = 0.5;
+
+      const resizeCanvas = () => {
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        cw = canvas.clientWidth;
+        ch = canvas.clientHeight;
+        canvas.width = Math.max(1, Math.floor(cw * dpr));
+        canvas.height = Math.max(1, Math.floor(ch * dpr));
+      };
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      window.addEventListener("pointermove", (e) => {
+        mouseX = e.clientX / Math.max(1, window.innerWidth);
+        mouseY = e.clientY / Math.max(1, window.innerHeight);
+      }, { passive: true });
+
+      const studioWords = ["SEO", "STORYTELLING", "META SUITE", "REELS", "ANALYTICS", "STRATEGY"];
+
+      const drawStudioScene = (p) => {
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, cw, ch);
+
+        // Warm bone photo-studio lighting that shifts gently with scroll p
+        const gx = cw * (0.68 - p * 0.34 + (mouseX - 0.5) * 0.04);
+        const gy = ch * (0.34 + p * 0.22 + (mouseY - 0.5) * 0.04);
+        const rad = Math.max(cw, ch) * 0.65;
+
+        const light = ctx.createRadialGradient(gx, gy, 10, gx, gy, rad);
+        light.addColorStop(0, "rgba(255, 255, 255, 0.72)");
+        light.addColorStop(0.55, "rgba(92, 182, 250, 0.09)");
+        light.addColorStop(1, "rgba(233, 230, 225, 0)");
+        ctx.fillStyle = light;
+        ctx.fillRect(0, 0, cw, ch);
+
+        // Architectural orbiting studio rings (mimicking a camera orbit around a centerpiece)
+        const centerX = cw * (0.72 - p * 0.42);
+        const centerY = ch * 0.52;
+        const baseR = Math.min(cw, ch) * (0.28 + Math.sin(p * Math.PI) * 0.06);
+
+        ctx.strokeStyle = "rgba(11, 11, 11, 0.075)";
+        ctx.lineWidth = 1;
+
+        for (let i = 0; i < 3; i++) {
+          const r = baseR * (0.72 + i * 0.28);
+          const tilt = 0.32 + p * 0.45 + i * 0.14;
+          const rot = p * Math.PI * (i % 2 === 0 ? 1.2 : -0.9) + i * 0.6;
+          ctx.save();
+          ctx.translate(centerX, centerY);
+          ctx.rotate(rot);
+          ctx.scale(1, tilt);
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Light blue focal node on outer ring
+          if (i === 1) {
+            ctx.fillStyle = "#5cb6fa";
+            ctx.beginPath();
+            ctx.arc(r, 0, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // Subtle orbiting keyword markers
+        ctx.font = "700 10px Archivo, sans-serif";
+        ctx.textAlign = "center";
+        studioWords.forEach((word, idx) => {
+          const angle = p * Math.PI * 1.4 + (idx / studioWords.length) * Math.PI * 2;
+          const ox = centerX + Math.cos(angle) * baseR * 1.12;
+          const oy = centerY + Math.sin(angle) * baseR * 0.56;
+          ctx.fillStyle = idx % 2 === 0 ? "rgba(11, 11, 11, 0.22)" : "rgba(56, 152, 232, 0.48)";
+          ctx.fillText(word, ox, oy);
+        });
+
+        ctx.restore();
+      };
+
+      const updateScrollChoreography = () => {
+        const vh = window.innerHeight || 900;
+        const sy = window.scrollY;
+
+        // Top nav scrolled toggle
+        document.body.classList.toggle("scrolled", sy > vh * 0.3);
+
+        // Hide bottom bar near contact/footer
+        const cRect = contactEl.getBoundingClientRect();
+        document.body.classList.toggle("at-end", cRect.top < vh * 0.58);
+
+        // Wordmark parallax
+        if (!prefersReducedMotion && wordmarkEl) {
+          const py = Math.min(1, sy / vh) * -36;
+          wordmarkEl.style.transform = `translateY(${py}px)`;
+        }
+
+        // Stage progress P (0..1)
+        const stageRect = stageEl.getBoundingClientRect();
+        const stageSpan = Math.max(1, stageEl.offsetHeight - vh);
+        targetP = clamp(-stageRect.top / stageSpan);
+
+        // Story sticky progress p (0..1)
+        const isMobile = window.innerWidth <= 960;
+        if (!isMobile) {
+          const storyRect = storyEl.getBoundingClientRect();
+          const storySpan = Math.max(1, storyEl.offsetHeight - vh);
+          const p = clamp(-storyRect.top / storySpan);
+
+          if (prefersReducedMotion) {
+            const showFirst = p < 0.5;
+            panel1.style.opacity = showFirst ? 1 : 0;
+            panel2.style.opacity = showFirst ? 0 : 1;
+            panel1.classList.toggle("is-visible", showFirst);
+            panel2.classList.toggle("is-visible", !showFirst);
+          } else {
+            const a1 = clamp((p - 0.04) / 0.14) * (1 - clamp((p - 0.44) / 0.12));
+            const a2 = clamp((p - 0.56) / 0.14);
+
+            panel1.style.opacity = a1.toFixed(3);
+            panel2.style.opacity = a2.toFixed(3);
+            panel1.classList.toggle("is-visible", a1 > 0.3);
+            panel2.classList.toggle("is-visible", a2 > 0.3);
+
+            // Switch visual card side gracefully between Panel 01 (right) & Panel 02 (left)
+            const onSecond = p >= 0.5;
+            storyVisual.classList.toggle("story-visual-card--left", !onSecond);
+            storyVisual.classList.toggle("story-visual-card--right", onSecond);
+            dashesEl.classList.toggle("on-right", !onSecond);
+
+            dash1.style.transform = `scaleX(${clamp((p - 0.04) / 0.46)})`;
+            dash2.style.transform = `scaleX(${clamp((p - 0.5) / 0.5)})`;
+            dashesEl.style.opacity = Math.max(a1, a2).toFixed(2);
+          }
+        }
+      };
+
+      const sceneLoop = () => {
+        curP += (targetP - curP) * 0.12;
+        if (Math.abs(targetP - curP) < 0.0005) curP = targetP;
+        drawStudioScene(curP);
+        requestAnimationFrame(sceneLoop);
+      };
+
+      window.addEventListener("scroll", updateScrollChoreography, { passive: true });
+      window.addEventListener("resize", updateScrollChoreography);
+      updateScrollChoreography();
+      drawStudioScene(0);
+      document.body.classList.add("scene-on");
+      if (!prefersReducedMotion) requestAnimationFrame(sceneLoop);
+
+      /* ------------------------------------------------------------------------
+         6. INTERSECTION REVEAL FOR SECTIONS
+         ------------------------------------------------------------------------ */
+      const revealEls = document.querySelectorAll(".reveal");
+      if (!prefersReducedMotion && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("in"));
+      }
+
+      /* ------------------------------------------------------------------------
+         7. CASE STUDIES DATA, CAROUSEL DRIFT + DRAG, & MODAL DETAILS
+         ------------------------------------------------------------------------ */
+      const caseStudies = [
+        {
+          id: "ssi",
+          index: "01",
+          sector: "Steel Manufacturer",
+          client: "SSI TMT Bars",
+          services: "Social media calendar, SEO",
+          artClass: "case-art--steel",
+          summary:
+            "TMT steel is a crowded, search-driven market. Built a social media content calendar and supported on-page SEO: keyword research across brand, product and location terms, meta tags, blog and FAQ planning, Google Business Profile and backlink planning with competitor benchmarking.",
+          highlights:
+            "Target keywords included “TMT bars”, “TMT bar price” and “TMT bars manufacturers in Tamil Nadu”.",
+          docLink: "https://docs.google.com/spreadsheets/d/1ad_m747AL2bqAnwRgV9oEdVD1DPt_jF5Xlyph31uN_0/edit?gid=1259162647#gid=1259162647",
+          docLabel: "View SSI On-Page SEO Sheet",
+          calendarLink: "https://docs.google.com/document/d/1Yv-yBmaBIh85_G4CfISiIZfbxWXJLqyNICNMtKCsF3g/edit?usp=sharing",
+          calendarLabel: "View SSI Social Calendar"
+        },
+        {
+          id: "drmm",
+          index: "02",
+          sector: "Eye Surgeon · United Kingdom",
+          client: "Dr Manu Mathew",
+          services: "SEO content, blog writing",
+          artClass: "case-art--eye",
+          summary:
+            "Content for a specialist eye surgeon’s website covering cataract surgery, LASIK, LASEK, PRK, refractive lens surgery, glaucoma and YAG laser capsulotomy. Wrote patient-friendly, SEO-focused blog articles to help the right patients find clear, trustworthy information.",
+          highlights:
+            "Structured across a 16-page website architecture including 9 dedicated service pages, schema code, alt text and local SEO.",
+          docLink: "https://docs.google.com/spreadsheets/d/1y4EPl19O9Nnx7vAq1vFA7Wzr4miJmTOvKzVxo1Ff4Es/edit?gid=35292886#gid=35292886",
+          docLabel: "View Dr. MM Eye Care SEO Sheet",
+          calendarLink: "https://docs.google.com/document/d/1Ne65TfVsWVR50mXY8sf2nbCVR_fmHLAX9ezwV1mbBpY/edit?tab=t.0",
+          calendarLabel: "View Dr Manu Mathew Blogs"
+        },
+        {
+          id: "anil",
+          index: "03",
+          sector: "Food Brand",
+          client: "Anil Foods",
+          services: "Instagram content bank, reels, captions",
+          artClass: "case-art--food",
+          summary:
+            "Built an Instagram content bank of reels, scripts and captions. One example is a cinematic launch reel for Anil Jaggery Powder, which opens in a sugarcane field at sunrise and follows the story through to the kitchen.",
+          highlights:
+            "Developed in a structured hook-and-body script format built for short-form retention and cultural storytelling.",
+          docLink: "https://docs.google.com/document/d/12vmWV4Kxdr0J2Mi1p7YDnFQsqjs013bLezmaDlCJcqs/edit?usp=sharing",
+          docLabel: "View Anil Foods Content Bank"
+        },
+        {
+          id: "shaya",
+          index: "04",
+          sector: "Manufacturing",
+          client: "Shaya Polymers",
+          services: "Content calendar 2026, social media content",
+          artClass: "case-art--poly",
+          summary:
+            "Planned the 2026 content calendar and created content for the brand’s Instagram presence, aligning industrial product messaging with consistent visual storytelling.",
+          highlights:
+            "Structured monthly themes, product education posts, and Meta Business Suite scheduling cadence.",
+          docLink: "https://docs.google.com/document/d/1365oYoO4xKg7Hrwpb-WK8MWCScg56gD89y22s0H7hoE/edit?usp=sharing",
+          docLabel: "View Shaya 2026 Calendar"
+        },
+        {
+          id: "rohaan",
+          index: "05",
+          sector: "Healthcare, Hospitality & Construction",
+          client: "NewGen & Rohaan Hotels",
+          services: "Reels, scripts, promotional content",
+          artClass: "case-art--hosp",
+          summary:
+            "Developed concepts, headlines and scripts for healthcare, hospitality and construction brands at Rohaan Constructions — spanning NewGen Multi-Speciality Hospital, NewGen Clinics and Rohaan Hotels.",
+          highlights:
+            "Cross-industry creative ideation balancing trust-first healthcare communication with lifestyle hospitality promotions.",
+          docLink: null
+        }
+      ];
+
+      const track = document.getElementById("case-track");
+      const trackProgress = document.getElementById("track-progress");
+
+      const buildCaseCard = (cs) => {
+        const card = document.createElement("article");
+        card.className = "case-card";
+        card.innerHTML = `
+          <div class="case-art ${cs.artClass}">
+            <div class="case-art-top">
+              <span class="case-art-badge">${cs.index} · Case Study</span>
+              <span>${cs.sector.split("·")[0].trim()}</span>
+            </div>
+            <div>
+              <div class="case-art-title">${cs.client}</div>
+              <div class="case-art-sub">${cs.services}</div>
+            </div>
+          </div>
+          <div class="case-body">
+            <div>
+              <div class="case-sector">${cs.sector}</div>
+              <h3>${cs.client}</h3>
+              <p>${cs.summary}</p>
+            </div>
+            <div class="case-footer">
+              <span class="case-services">${cs.services}</span>
+              <button type="button" class="case-detail-btn" data-case-id="${cs.id}">
+                View details <span>→</span>
+              </button>
+            </div>
+          </div>
+        `;
+        return card;
+      };
+
+      // Render twice for smooth continuous drift loop (matching Novu® partners track)
+      [...caseStudies, ...caseStudies].forEach((cs) => track.appendChild(buildCaseCard(cs)));
+
+      const updateTrackProgress = () => {
+        const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth);
+        const visibleFrac = track.clientWidth / Math.max(1, track.scrollWidth);
+        const scrollFrac = track.scrollLeft / maxScroll;
+        const widthPct = (visibleFrac + (1 - visibleFrac) * scrollFrac) * 100;
+        trackProgress.style.width = `${clamp(widthPct, 8, 100)}%`;
+      };
+
+      let autoDrift = !prefersReducedMotion;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartScroll = 0;
+      let lastTime = performance.now();
+
+      const driftLoop = (now) => {
+        const dt = now - lastTime;
+        lastTime = now;
+        if (autoDrift && !isDragging) {
+          track.scrollLeft += dt * 0.03;
+          if (track.scrollLeft >= track.scrollWidth / 2) {
+            track.scrollLeft -= track.scrollWidth / 2;
+          }
+          updateTrackProgress();
+        }
+        if (autoDrift) requestAnimationFrame(driftLoop);
+      };
+      if (autoDrift) requestAnimationFrame(driftLoop);
+
+      const stopDrift = () => {
+        autoDrift = false;
+      };
+
+      track.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button")) return;
+        stopDrift();
+        isDragging = true;
+        track.classList.add("dragging");
+        dragStartX = e.clientX;
+        dragStartScroll = track.scrollLeft;
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!isDragging) return;
+        track.scrollLeft = dragStartScroll - (e.clientX - dragStartX);
+        updateTrackProgress();
+      });
+
+      window.addEventListener("pointerup", () => {
+        isDragging = false;
+        track.classList.remove("dragging");
+      });
+
+      track.addEventListener("wheel", stopDrift, { passive: true });
+      track.addEventListener("touchstart", stopDrift, { passive: true });
+      track.addEventListener("scroll", updateTrackProgress, { passive: true });
+      window.addEventListener("resize", updateTrackProgress);
+      updateTrackProgress();
+
+      document.getElementById("track-prev").addEventListener("click", () => {
+        stopDrift();
+        track.scrollBy({ left: -360, behavior: "smooth" });
+      });
+
+      document.getElementById("track-next").addEventListener("click", () => {
+        stopDrift();
+        track.scrollBy({ left: 360, behavior: "smooth" });
+      });
+
+      /* ------------------------------------------------------------------------
+         8. CASE STUDY & CV MODALS
+         ------------------------------------------------------------------------ */
+      const caseModal = document.getElementById("case-modal");
+      const cvModal = document.getElementById("cv-modal");
+
+      const closeModals = () => {
+        caseModal.classList.remove("open");
+        cvModal.classList.remove("open");
+      };
+
+      const openCaseModal = (id) => {
+        const cs = caseStudies.find((c) => c.id === id);
+        if (!cs) return;
+        document.getElementById("modal-kicker").textContent = `${cs.index} · ${cs.sector}`;
+        document.getElementById("modal-title").textContent = cs.client;
+
+        let linksHtml = "";
+        if (cs.docLink || cs.calendarLink) {
+          linksHtml = `<div class="modal-section"><h4>Live Work Samples</h4><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;">`;
+          if (cs.docLink) {
+            linksHtml += `<a href="${cs.docLink}" target="_blank" rel="noopener noreferrer" class="doc-link-btn">${cs.docLabel} ↗</a>`;
+          }
+          if (cs.calendarLink) {
+            linksHtml += `<a href="${cs.calendarLink}" target="_blank" rel="noopener noreferrer" class="doc-link-btn">${cs.calendarLabel} ↗</a>`;
+          }
+          linksHtml += `</div></div>`;
+        }
+
+        document.getElementById("modal-content").innerHTML = `
+          <div class="modal-section">
+            <h4>Services Delivered</h4>
+            <p><strong>${cs.services}</strong></p>
+          </div>
+          <div class="modal-section">
+            <h4>Project Overview</h4>
+            <p>${cs.summary}</p>
+          </div>
+          <div class="modal-section">
+            <h4>Scope &amp; Strategy Highlights</h4>
+            <p>${cs.highlights}</p>
+          </div>
+          ${linksHtml}
+          <div class="modal-section">
+            <h4>Visual Assets &amp; Client Thumbnails</h4>
+            <div class="thumb-placeholder">
+              Instagram screenshots &amp; reel thumbnails slot — ready to display once client-approved assets are added.
+            </div>
+          </div>
+        `;
+        caseModal.classList.add("open");
+      };
+
+      track.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-case-id]");
+        if (btn) openCaseModal(btn.getAttribute("data-case-id"));
+      });
+
+      document.getElementById("random-case-btn").addEventListener("click", () => {
+        const pick = caseStudies[Math.floor(Math.random() * caseStudies.length)];
+        openCaseModal(pick.id);
+      });
+
+      document.getElementById("modal-close").addEventListener("click", closeModals);
+      caseModal.addEventListener("click", (e) => {
+        if (e.target === caseModal) closeModals();
+      });
+
+      document.getElementById("download-cv-btn").addEventListener("click", () => {
+        cvModal.classList.add("open");
+      });
+      document.getElementById("cv-modal-close").addEventListener("click", closeModals);
+      cvModal.addEventListener("click", (e) => {
+        if (e.target === cvModal) closeModals();
+      });
+      document.getElementById("print-cv-btn").addEventListener("click", () => {
+        closeModals();
+        window.print();
+      });
+
+      /* ------------------------------------------------------------------------
+         9. CONTACT FORM INTERACTION (FormSubmit AJAX + mailto fallback)
+         ------------------------------------------------------------------------ */
+      const contactForm = document.getElementById("contact-form");
+      const formStatus = document.getElementById("form-status");
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const submitLabel = submitBtn.querySelector(".pill-label");
+
+      contactForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("c-name").value.trim();
+        const email = document.getElementById("c-email").value.trim();
+        const msg = document.getElementById("c-msg").value.trim();
+
+        if (!name || !email || !msg) {
+          formStatus.textContent = "Please fill in your name, email, and message.";
+          return;
+        }
+
+        const openMailtoFallback = () => {
+          const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+          const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${msg}`);
+          formStatus.textContent = "Opening your email app to send your message to Hishma...";
+          window.location.href = `mailto:hishmamujibur@gmail.com?subject=${subject}&body=${body}`;
+        };
+
+        if (!window.location.protocol.startsWith("http")) {
+          openMailtoFallback();
+          contactForm.reset();
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitLabel.textContent = "Sending...";
+        formStatus.textContent = "Sending your message...";
+
+        try {
+          const res = await fetch("https://formsubmit.co/ajax/hishmamujibur@gmail.com", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            },
+            body: JSON.stringify({
+              name,
+              email,
+              message: msg,
+              _subject: `New Portfolio Inquiry from ${name}`,
+              _template: "table"
+            })
+          });
+
+          if (!res.ok) throw new Error("Form submission failed");
+          formStatus.textContent = "Message sent! Hishma will get back to you soon.";
+          contactForm.reset();
+        } catch (err) {
+          openMailtoFallback();
+        } finally {
+          submitBtn.disabled = false;
+          submitLabel.textContent = "Send Message";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

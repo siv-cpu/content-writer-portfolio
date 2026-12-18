@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hishma M – Curriculum Vitae</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sidebar: #eef1f5;
+      --ink: #111827;
+      --mute: #4b5563;
+      --line: #d1d5db;
+      --accent: #3898e8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Archivo", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #e9e6e1;
+      color: var(--ink);
+      padding: 28px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      max-width: 900px;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(11, 11, 11, 0.2);
+      background: #fff;
+      color: #0b0b0b;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn--dark {
+      background: #0b0b0b;
+      color: #fff;
+      border-color: #0b0b0b;
+    }
+
+    .btn:hover { opacity: 0.88; }
+
+    .sheet {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .aside {
+      background: var(--sidebar);
+      padding: 28px 22px;
+      border-right: 3px solid #111827;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .photo {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      margin: 0 auto;
+      overflow: hidden;
+      border: 3px solid #fff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      background: #dcd7cf;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    .contact-list a {
+      color: inherit;
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .aside-sec h2 {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .edu-block + .edu-block { margin-top: 12px; }
+    .edu-block strong { display: block; font-size: 12.5px; }
+    .edu-block span { display: block; font-size: 12px; color: var(--mute); margin-top: 2px; }
+
+    .skill-cat { margin-top: 10px; }
+    .skill-cat-title { font-size: 11.5px; font-weight: 800; margin-bottom: 6px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .chip {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .cert-row { font-size: 12px; margin-bottom: 8px; }
+    .cert-row strong { display: block; }
+    .cert-row span { color: var(--mute); font-style: italic; font-size: 11.5px; }
+
+    .main {
+      padding: 32px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .summary {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #1f2937;
+    }
+
+    .main-sec h2 {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-left: 3px solid #111827;
+      padding-left: 10px;
+      margin-bottom: 14px;
+    }
+
+    .role + .role { margin-top: 18px; }
+
+    .role-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .role-company { font-size: 14.5px; font-weight: 800; }
+    .role-title { font-size: 13.5px; font-weight: 600; margin-top: 2px; }
+    .role-meta { font-size: 12px; color: var(--mute); font-style: italic; }
+
+    .role ul {
+      margin-top: 7px;
+      padding-left: 16px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #1f2937;
+    }
+
+    .role li + li { margin-top: 3px; }
+
+    .proj + .proj { margin-top: 14px; }
+    .proj strong { display: block; font-size: 13.5px; margin-bottom: 4px; }
+    .proj p { font-size: 13px; line-height: 1.5; color: #1f2937; }
+
+    @media (max-width: 720px) {
+      .sheet { grid-template-columns: 1fr; }
+      .aside { border-right: 0; border-bottom: 3px solid #111827; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .sheet { box-shadow: none; border-radius: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="./index.html" class="btn">← Back to Portfolio</a>
+    <button type="button" class="btn btn--dark" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <main class="sheet">
+    <aside class="aside">
+      <div class="photo">
+        <img src="./assets/profile-avatar.jpg" alt="Hishma M Profile Portrait" />
+      </div>
+
+      <div class="contact-list">
+        <a href="mailto:hishmamujibur@gmail.com">✉ hishmamujibur@gmail.com</a>
+        <a href="tel:+919361755275">✆ +91 93 6175 5275</a>
+        <span>⌖ Chennai, Tamil Nadu, India</span>
+        <a href="https://www.linkedin.com/in/hishma-mujibur-rahman-1518782b9/" target="_blank" rel="noopener noreferrer">
+          in linkedin.com/in/hishma-mujibur-rahman-1518782b9
+        </a>
+      </div>
+
+      <section class="aside-sec">
+        <h2>Education</h2>
+        <div class="edu-block">
+          <strong>SRM Institute of Science and Technology</strong>
+          <span>Master of Business Administration (MBA) – Business Administration</span>
+          <span>Chennai · GPA: 9.4</span>
+        </div>
+        <div class="edu-block">
+          <strong>SASTRA Deemed to be University</strong>
+          <span>Bachelor of Business Administration (BBA) · 2024</span>
+          <span>Kumbakonam · Grade: A</span>
+        </div>
+        <div class="edu-block">
+          <strong>St. Anne's Matriculation Higher Secondary School</strong>
+          <span>Higher Secondary &amp; Secondary Education · Kumbakonam</span>
+        </div>
+      </section>
+
+      <section class="aside-sec">
+        <h2>Skills</h2>
+        <div class="skill-cat">
+          <div class="skill-cat-title">Core Competencies</div>
+          <div class="chips">
+            <span class="chip">Digital Marketing</span>
+            <span class="chip">Social Marketing</span>
+            <span class="chip">SEO Content Writing</span>
+            <span class="chip">Website Content</span>
+            <span class="chip">Scriptwriting &amp; Storytelling</span>
+            <span class="chip">Social Media Campaign Execution</span>
+            <span class="chip">Client Coordination &amp; Account Handling</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <div class="skill-cat-title">Business Analytics &amp; Technical Skills</div>
+          <div class="chips">
+            <span class="chip">Excel</span>
+            <span class="chip">Tableau – Data Visualization &amp; Reporting</span>
+            <span class="chip">Power BI</span>
+            <span class="chip">Tally ERP</span>
+            <span class="chip">Python Basic</span>
+            <span class="chip">SQL Basic</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <div class="skill-cat-title">Professional Strengths</div>
+          <div class="chips">
+            <span class="chip">Creative &amp; Analytical Thinking</span>
+            <span class="chip">Problem-Solving &amp; Adaptability</span>
+            <span class="chip">Time Management</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="aside-sec">
+        <h2>Languages</h2>
+        <div class="chips">
+          <span class="chip">Tamil</span>
+          <span class="chip">English</span>
+        </div>
+      </section>
+
+      <section class="aside-sec">
+        <h2>Certifications</h2>
+        <div class="cert-row"><strong>Digital Marketing &amp; Business Analytics</strong><span>Corizo</span></div>
+        <div class="cert-row"><strong>Google Analytics for Beginners</strong><span>Google Skillshop</span></div>
+        <div class="cert-row"><strong>SEO Certification</strong><span>HubSpot Academy</span></div>
+        <div class="cert-row"><strong>Social Media Analytics</strong><span>Google Skillshop</span></div>
+        <div class="cert-row"><strong>Digital Marketing with AI</strong><span>Tamil Nadu Government</span></div>
+      </section>
+    </aside>
+
+    <section class="main">
+      <header class="header">
+        <h1>Hishma M</h1>
+        <p class="summary">
+          Digital Marketing and Content Creation professional with experience in advertising agencies and corporate
+          marketing environments. Skilled in social media management, blog content writing, website content creation,
+          scriptwriting, and client management. Experienced in managing multiple brand accounts, developing content
+          strategies, post scheduling, and publishing content through Meta Business Suite. Academic background in
+          Business Administration and Business Analytics, with knowledge of data analysis and reporting tools.
+        </p>
+      </header>
+
+      <section class="main-sec">
+        <h2>Experience</h2>
+
+        <article class="role">
+          <div class="role-head">
+            <div>
+              <div class="role-company">Rohaan Constructions Pvt. Ltd.</div>
+              <div class="role-title">Content Creator</div>
+            </div>
+            <div class="role-meta">October 2026 — December 2026 · Chennai</div>
+          </div>
+          <ul>
+            <li>Developed digital content for in-house brands and business projects across multiple industries.</li>
+            <li>Created social media content for Rohaan Constructions, NewGen Multi-Speciality Hospital, NewGen Clinics and Rohaan Hotels.</li>
+            <li>Developed creative concepts, headlines and scripts for reels, videos and digital promotions.</li>
+            <li>Contributed to content planning and execution across digital platforms.</li>
+          </ul>
+        </article>
+
+        <article class="role">
+          <div class="role-head">
+            <div>
+              <div class="role-company">EUMAXINDIA – Advertising Agency</div>
+              <div class="role-title">Social Media Executive</div>
+            </div>
+            <div class="role-meta">May 2026 — October 2026 (6 months) · Chennai</div>
+          </div>
+          <ul>
+            <li>Managed social media content development for multiple client accounts across different business sectors.</li>
+            <li>Handled client brands including SSI, Anil Foods, Shaya Polymers and Dr Manu Mathew (UK).</li>
+            <li>Developed social media captions, promotional copy and creative content scripts.</li>
+            <li>Researched and wrote SEO-focused blog articles.</li>
+            <li>Planned, scheduled and published social media content using Meta Business Suite.</li>
+            <li>Coordinated with clients to understand business requirements, content expectations and brand guidelines.</li>
+          </ul>
+        </article>
+
+        <article class="role">
+          <div class="role-head">
+            <div>
+              <div class="role-company">Digitally Inspired Media</div>
+              <div class="role-title">Social Media Content Creator</div>
+            </div>
+            <div class="role-meta">June 2025 — September 2025 · Chennai</div>
+          </div>
+          <ul>
+            <li>Created social media content for Instagram, YouTube, LinkedIn, Facebook and Pinterest.</li>
+            <li>Developed audience-focused content ideas and social media strategies.</li>
+            <li>Supported campaigns to strengthen brand awareness and audience engagement.</li>
+            <li>Monitored industry trends and identified relevant content opportunities.</li>
+            <li>Prepared content calendars and supported regular publishing.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="main-sec">
+        <h2>Projects</h2>
+        <article class="proj">
+          <strong>Personal Blog – Self Discovery (Blogspot)</strong>
+          <p>
+            Created and managed a personal blog focused on self-development, personal growth and learning. Developed
+            original articles using content research, writing and content planning techniques.
+          </p>
+        </article>
+        <article class="proj">
+          <strong>Academic Research – The Role of Social Media Platforms in Digital Customer Engagement Behaviour</strong>
+          <p>
+            Conducted an academic study examining the influence of social media platforms on customer engagement and
+            consumer behaviour. Evaluated content strategy, user interaction and brand communication, and analysed
+            consumer engagement patterns to understand digital marketing effectiveness.
+          </p>
+        </article>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
